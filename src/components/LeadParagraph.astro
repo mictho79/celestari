@@ -1,0 +1,47 @@
+---
+import { renderInline } from '@/lib/markdown';
+
+interface Props {
+  content: string;
+}
+const { content } = Astro.props;
+
+const firstChar = content.charAt(0);
+const rest = content.slice(1);
+---
+<p class="lead">
+  <span class="drop-cap">{firstChar}</span><Fragment set:html={renderInline(rest)} />
+</p>
+
+<style>
+  .lead {
+    max-width: 720px;
+    margin: 0 auto 128px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--color-ink-secondary);
+    text-align: left;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+  .lead :global(strong) {
+    color: var(--color-ink-primary);
+    font-weight: 600;
+  }
+  .lead :global(em) {
+    color: var(--color-accent-lavender);
+    font-style: italic;
+  }
+  .drop-cap {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 4.5em;
+    float: left;
+    line-height: 0.85;
+    padding: 8px 14px 0 0;
+    color: var(--color-accent-gold);
+    font-variation-settings: "SOFT" 100;
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { renderInline } from '@/lib/markdown';
+
+interface Props {
+  eyebrow: string;
+  number: string;
+  tagline: string;
+  meta?: Array<{ icon: string; label: string }>;
+}
+const { eyebrow, number, tagline, meta = [] } = Astro.props;
+---
+<section class="article-hero">
+  <p class="article-hero__eyebrow">{eyebrow}</p>
+  <h1 class="article-hero__number shimmer-text">{number}</h1>
+  <p class="article-hero__tagline" set:html={renderInline(tagline)} />
+  {meta.length > 0 && (
+    <div class="article-hero__meta">
+      {meta.map((m, i) => (
+        <>
+          <span class="article-hero__meta-item">
+            <span aria-hidden="true">{m.icon}</span> {m.label}
+          </span>
+          {i < meta.length - 1 && (
+            <span class="article-hero__meta-dot" aria-hidden="true">·</span>
+          )}
+        </>
+      ))}
+    </div>
+  )}
+</section>
+
+<style>
+  .article-hero {
+    text-align: center;
+    margin: 0 0 96px;
+    position: relative;
+    z-index: 1;
+  }
+  .article-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-gold);
+    margin: 0 0 32px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .article-hero__eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-accent-gold);
+  }
+  .article-hero__number {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: var(--text-hero);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    margin: 0 0 24px;
+    filter: drop-shadow(0 0 60px rgb(255 211 110 / 0.2));
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+  .article-hero__tagline {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50;
+    color: var(--color-ink-primary);
+    max-width: 800px;
+    margin: 0 auto 32px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  .article-hero__tagline :global(em) {
+    font-style: italic;
+    color: var(--color-accent-gold);
+    font-weight: 300;
+  }
+  .article-hero__meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+    flex-wrap: wrap;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+  }
+  .article-hero__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .article-hero__meta-dot {
+    color: var(--color-ink-muted);
+  }
+</style>
