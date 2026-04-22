@@ -1,0 +1,93 @@
+---
+import { pillarPath, type Pillar } from '@/config/i18n';
+
+interface Props {
+  activePillar?: Pillar;
+}
+const { activePillar } = Astro.props;
+
+const pillars: Array<{ key: Pillar; label: string }> = [
+  { key: 'angelNumbers', label: 'Angel Numbers' },
+  { key: 'dreams', label: 'Dreams' },
+  { key: 'spiritAnimals', label: 'Spirit Animals' },
+  { key: 'crystals', label: 'Crystals' },
+  { key: 'signs', label: 'Signs' },
+];
+---
+<nav class="site-nav" aria-label="Primary">
+  <div class="site-nav__inner">
+    <a href="/" class="site-nav__logo">Celestari</a>
+    <ul class="site-nav__links">
+      {pillars.map((p) => (
+        <li>
+          <a
+            href={pillarPath(p.key)}
+            class:list={['site-nav__link', { 'site-nav__link--active': activePillar === p.key }]}
+            aria-current={activePillar === p.key ? 'page' : undefined}
+          >
+            {p.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {/* Language switcher slot — hidden while locales.length === 1. Re-enable when translations exist. */}
+    {/* <LanguageSwitcher /> */}
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgb(26 20 50 / 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgb(47 37 85 / 0.5);
+  }
+  .site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 48px;
+  }
+  .site-nav__logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50;
+    background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-decoration: none;
+  }
+  .site-nav__links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav__link {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-secondary);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 300ms var(--ease-smooth);
+  }
+  .site-nav__link:hover,
+  .site-nav__link--active {
+    color: var(--color-accent-gold);
+  }
+  @media (max-width: 768px) {
+    .site-nav__inner { padding: 16px 24px; }
+    .site-nav__links { display: none; }
+  }
+</style>
