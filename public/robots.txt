@@ -1,0 +1,6 @@
+# ⚠️ DEV MODE — site-wide crawl blocked.
+# Flip the directive below to "Allow: /" and add the Sitemap line when ready to publish.
+User-agent: *
+Disallow: /
+
+# Sitemap: https://celestari.example/sitemap-index.xml
