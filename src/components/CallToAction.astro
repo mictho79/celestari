@@ -1,0 +1,78 @@
+---
+import { renderInline } from '@/lib/markdown';
+
+interface Props {
+  heading: string;
+  body?: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+const { heading, body, ctaLabel, ctaHref } = Astro.props;
+---
+<section class="cta-section">
+  <h2 class="cta-section__heading" set:html={renderInline(heading)} />
+  {body && <p class="cta-section__body" set:html={renderInline(body)} />}
+  <a href={ctaHref} class="cta-section__btn">{ctaLabel}</a>
+</section>
+
+<style>
+  .cta-section {
+    margin: 160px 0 64px;
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, var(--color-surface), var(--color-elevated));
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgb(255 211 110 / 0.1), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-section__heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    position: relative;
+    color: var(--color-ink-primary);
+  }
+  .cta-section__heading :global(em) {
+    font-style: italic;
+    color: var(--color-accent-gold);
+  }
+  .cta-section__body {
+    color: var(--color-ink-secondary);
+    font-size: 17px;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .cta-section__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-glow));
+    color: var(--color-primary);
+    padding: 18px 36px;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: transform 300ms var(--ease-smooth), box-shadow 300ms var(--ease-smooth);
+    position: relative;
+    border: none;
+    cursor: pointer;
+  }
+  .cta-section__btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 20px 50px -10px rgb(255 211 110 / 0.5);
+  }
+</style>

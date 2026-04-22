@@ -1,0 +1,49 @@
+---
+import { renderInline } from '@/lib/markdown';
+
+interface Props {
+  quote: string;
+}
+const { quote } = Astro.props;
+---
+<blockquote class="featured-quote">
+  <p set:html={renderInline(quote)} />
+</blockquote>
+
+<style>
+  .featured-quote {
+    position: relative;
+    margin: 64px 0;
+    padding: 48px 48px 48px 80px;
+    background: var(--color-surface);
+    border-radius: 24px;
+    border-left: 3px solid var(--color-accent-gold);
+  }
+  .featured-quote::before {
+    content: '"';
+    position: absolute;
+    top: 0;
+    left: 30px;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--color-accent-gold);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .featured-quote p {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--color-ink-primary);
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    .featured-quote { padding: 36px 28px; }
+    .featured-quote::before { display: none; }
+  }
+</style>

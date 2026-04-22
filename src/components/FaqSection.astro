@@ -1,0 +1,78 @@
+---
+import { renderInline } from '@/lib/markdown';
+
+interface Props {
+  items: Array<{ question: string; answer: string }>;
+  heading?: string;
+}
+const { items, heading = 'Frequently asked questions' } = Astro.props;
+---
+<section class="faq-section">
+  <h2 class="faq-section__heading">{heading}</h2>
+  <div class="faq-section__list">
+    {items.map((item) => (
+      <details class="faq-item">
+        <summary>{item.question}</summary>
+        <div class="faq-item__answer" set:html={renderInline(item.answer)} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    max-width: 720px;
+    margin: 128px auto 96px;
+  }
+  .faq-section__heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    margin: 0 0 48px;
+    color: var(--color-ink-primary);
+  }
+  .faq-section__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 16px;
+    padding: 24px 32px;
+    transition: border-color 300ms;
+  }
+  .faq-item[open] { border-color: rgb(255 211 110 / 0.4); }
+  .faq-item summary {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--color-ink-primary);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 32px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--color-accent-gold);
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item__answer {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-ink-secondary);
+  }
+  .faq-item__answer :global(em) { color: var(--color-accent-lavender); font-style: italic; }
+  .faq-item__answer :global(strong) { color: var(--color-ink-primary); font-weight: 600; }
+</style>

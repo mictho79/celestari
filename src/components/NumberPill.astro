@@ -1,0 +1,61 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  href: string;
+}
+const { number, label, href } = Astro.props;
+const isDisabled = href === '#';
+---
+<a
+  href={href}
+  class:list={['number-pill', { 'number-pill--disabled': isDisabled }]}
+  aria-disabled={isDisabled ? 'true' : undefined}
+  title={isDisabled ? 'Coming soon' : undefined}
+>
+  <span class="number-pill__num">{number}</span>
+  <span class="number-pill__label">{label}</span>
+</a>
+
+<style>
+  .number-pill {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 400ms var(--ease-smooth),
+                border-color 400ms var(--ease-smooth),
+                box-shadow 400ms var(--ease-smooth);
+    text-decoration: none;
+    display: block;
+  }
+  .number-pill:hover {
+    border-color: var(--color-accent-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px -5px rgb(255 211 110 / 0.3);
+  }
+  .number-pill--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .number-pill__num {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--color-accent-gold);
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .number-pill__label {
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+</style>
