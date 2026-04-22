@@ -1,0 +1,10 @@
+---
+interface Props {
+  variant?: 'default' | 'subtle' | 'dramatic';
+}
+const { variant = 'default' } = Astro.props;
+---
+<div
+  class:list={['aurora-bg', variant !== 'default' && `aurora-bg--${variant}`]}
+  aria-hidden="true"
+/>
