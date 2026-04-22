@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pillarPath } from '@/config/i18n';
+---
+<BaseLayout
+  title="Celestari — Spiritual Meanings, Dreams & Angel Numbers"
+  description="Discover the spiritual meaning of angel numbers, dreams, spirit animals, crystals, and signs. A compagnon for your spiritual journey."
+  noindex={true}
+>
+  <section class="home-stub">
+    <h1>Celestari</h1>
+    <p>A compagnon for spiritual meanings. Explore angel numbers, dreams, spirit animals, crystals, and signs.</p>
+    <a href={pillarPath('angelNumbers')} class="home-stub__cta">→ Explore Angel Numbers</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-stub {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 160px 24px 120px;
+    text-align: center;
+  }
+  .home-stub h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 0 0 32px;
+    background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .home-stub p {
+    color: var(--color-ink-secondary);
+    font-size: 18px;
+    max-width: 540px;
+    margin: 0 auto 40px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+  .home-stub__cta {
+    color: var(--color-accent-gold);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: opacity 200ms;
+    display: inline-block;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  .home-stub__cta:hover { opacity: 0.8; }
+</style>

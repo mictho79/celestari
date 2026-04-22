@@ -1,0 +1,66 @@
+---
+import '@/styles/global.css';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import AuroraBackground from '@/components/AuroraBackground.astro';
+import GrainOverlay from '@/components/GrainOverlay.astro';
+import type { Pillar } from '@/config/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  canonical?: string;
+  ogImage?: string;
+  jsonLd?: object[];
+  activePillar?: Pillar;
+  auroraVariant?: 'default' | 'subtle' | 'dramatic';
+  grainIntensity?: 'light' | 'default' | 'heavy';
+}
+
+const {
+  title,
+  description,
+  noindex = true,
+  canonical,
+  ogImage,
+  jsonLd,
+  activePillar,
+  auroraVariant = 'default',
+  grainIntensity = 'default',
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  {noindex
+    ? <meta name="robots" content="noindex, nofollow" />
+    : <meta name="robots" content="index, follow" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonLd && jsonLd.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <AuroraBackground variant={auroraVariant} />
+  <GrainOverlay intensity={grainIntensity} />
+  <Nav activePillar={activePillar} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+</body>
+</html>

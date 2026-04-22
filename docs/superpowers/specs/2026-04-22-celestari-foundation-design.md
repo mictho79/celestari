@@ -880,6 +880,7 @@ The following are explicitly **NOT** part of this phase:
 - Automated tests — none in scope C; introduced when logic complexity justifies them
 - Sitemap filtering by status — `TODO` comment in `astro.config.mjs`; implemented at first real publication
 - Persona photos, OG default image, final favicon / logo — placeholder visuals until branding is finalized
+- **Floating stars background** — the reference mockup includes a layer of 60 twinkling particles (CSS `twinkle` animation, 4s cycle, opacity 0.3→1) above the aurora. Deferred to Step 18 (Polish) or Scope D. Implementation spec when re-introduced: `src/components/FloatingStars.astro`, client-side generation in `<script>`, ~30% large (3px w/ glow) / ~70% small (2px), inserted in `BaseLayout` between `AuroraBackground` and `GrainOverlay`, `aria-hidden="true"`, `prefers-reduced-motion` disables the twinkle (keeps static stars), mobile reduces count to 30 for perf. Reason for deferral: not a blocker for scope C template validation, but needed for the final "wow" depth on home / hub pages.
 
 ---
 
