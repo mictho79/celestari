@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import type { AngelNumberEntry } from '@/lib/content';
+import {
+  shouldNoindex,
+  buildArticleSchema,
+  buildFaqSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+
+interface Props {
+  entry: AngelNumberEntry;
+  breadcrumb: Array<{ label: string; href?: string }>;
+}
+const { entry, breadcrumb } = Astro.props;
+const { data } = entry;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const siteUrl = Astro.site?.toString() ?? 'http://localhost:4321/';
+
+const jsonLd: object[] = [
+  buildArticleSchema(entry, canonicalUrl),
+  buildBreadcrumbSchema(breadcrumb, siteUrl),
+];
+if (data.faq && data.faq.length > 0) {
+  jsonLd.push(buildFaqSchema(data.faq));
+}
+---
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  noindex={shouldNoindex(data)}
+  canonical={canonicalUrl}
+  jsonLd={jsonLd}
+  activePillar="angelNumbers"
+  auroraVariant="default"
+>
+  <article class="article-container">
+    <Breadcrumb items={breadcrumb} />
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .article-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 32px 128px;
+  }
+  @media (max-width: 768px) {
+    .article-container { padding: 120px 20px 80px; }
+  }
+</style>

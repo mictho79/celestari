@@ -1,0 +1,166 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import ArticleHero from '@/components/ArticleHero.astro';
+import LeadParagraph from '@/components/LeadParagraph.astro';
+import ThemeCard from '@/components/ThemeCard.astro';
+import NumberPill from '@/components/NumberPill.astro';
+import FeaturedQuote from '@/components/FeaturedQuote.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import CallToAction from '@/components/CallToAction.astro';
+import ScrollReveal from '@/components/ScrollReveal.astro';
+import { getAllAngelNumbers, resolveRelatedLink } from '@/lib/content';
+import { renderInline } from '@/lib/markdown';
+import { pillarPath } from '@/config/i18n';
+
+export async function getStaticPaths() {
+  const entries = await getAllAngelNumbers('en');
+
+  // Collision guardrail: two files cannot claim the same URL segment
+  const seen = new Map<string, string>();
+  for (const entry of entries) {
+    if (seen.has(entry.data.number)) {
+      throw new Error(
+        `Duplicate angel number "${entry.data.number}" in entries ` +
+        `"${seen.get(entry.data.number)}" and "${entry.id}". ` +
+        `Each angel number must have exactly one entry per locale.`,
+      );
+    }
+    seen.set(entry.data.number, entry.id);
+  }
+
+  return entries.map((entry) => ({
+    params: { number: entry.data.number },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+
+const breadcrumb = [
+  { label: 'Home', href: '/' },
+  { label: 'Angel Numbers', href: pillarPath('angelNumbers') },
+  { label: data.number },
+];
+
+const relatedWithLinks = await Promise.all(
+  data.relatedNumbers.map(async (r) => ({
+    ...r,
+    href: await resolveRelatedLink(r.number),
+  })),
+);
+
+const heroMeta = [
+  { icon: '🌿', label: 'Spiritual Significance' },
+  { icon: '🔥', label: 'Twin Flame Sign' },
+  { icon: '📅', label: `Updated ${data.lastUpdated}` },
+];
+---
+<ArticleLayout entry={entry} breadcrumb={breadcrumb}>
+  <ArticleHero
+    eyebrow={data.eyebrow}
+    number={data.number}
+    tagline={data.tagline}
+    meta={heroMeta}
+  />
+
+  <ScrollReveal>
+    <LeadParagraph content={data.lead} />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <section class="themes-section">
+      <div class="themes-grid">
+        {data.themes.map((theme) => (
+          <ThemeCard
+            icon={theme.icon}
+            title={theme.title}
+            excerpt={theme.excerpt}
+            href={pillarPath('angelNumbers', 'en', `${data.number}/${theme.slug}`)}
+          />
+        ))}
+      </div>
+    </section>
+  </ScrollReveal>
+
+  {data.sections.map((section) => (
+    <ScrollReveal>
+      <section class="content-section">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((p) => (
+          <p set:html={renderInline(p)} />
+        ))}
+        {section.featuredQuote && <FeaturedQuote quote={section.featuredQuote} />}
+      </section>
+    </ScrollReveal>
+  ))}
+
+  {data.faq && data.faq.length > 0 && (
+    <ScrollReveal>
+      <FaqSection items={data.faq} />
+    </ScrollReveal>
+  )}
+
+  <ScrollReveal>
+    <section class="related-section">
+      <div class="numbers-grid">
+        {relatedWithLinks.map((r) => (
+          <NumberPill number={r.number} label={r.label} href={r.href} />
+        ))}
+      </div>
+    </section>
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <CallToAction
+      heading="Calculate your *personal* angel number"
+      body="Enter your birth date and discover the unique number guiding your spiritual path."
+      ctaLabel="Open the Calculator →"
+      ctaHref={pillarPath('angelNumbers', 'en', 'calculator')}
+    />
+  </ScrollReveal>
+</ArticleLayout>
+
+<style>
+  .themes-section { margin: 0 0 160px; }
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .content-section {
+    max-width: 720px;
+    margin: 0 auto 128px;
+  }
+  .content-section h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-ink-primary);
+    margin: 64px 0 32px;
+  }
+  .content-section > h2:first-child { margin-top: 0; }
+  .content-section p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-ink-secondary);
+    margin: 0 0 24px;
+  }
+  .content-section :global(em) {
+    color: var(--color-accent-lavender);
+    font-style: italic;
+  }
+  .content-section :global(strong) {
+    color: var(--color-ink-primary);
+    font-weight: 600;
+  }
+  .related-section { margin-top: 128px; }
+  .related-section .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+</style>
