@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource-variable/fraunces/standard-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@theme {
+  /* ── Backgrounds ── */
+  --color-deepest: #0F0A22;
+  --color-primary: #1A1432;
+  --color-surface: #241A44;
+  --color-elevated: #2F2356;
+
+  /* ── Accents ── */
+  --color-accent-gold: #FFD36E;
+  --color-accent-gold-glow: #FFDF94;
+  --color-accent-lavender: #C4A5F5;
+
+  /* ── Text / Ink ── */
+  --color-ink-primary: #F8F5FF;
+  --color-ink-secondary: #C9C2E0;
+  --color-ink-muted: #8B82AB;
+  --color-ink-disabled: #5D5578;
+
+  /* ── Borders ── */
+  --color-border-subtle: #2F2555;
+  --color-border-glow: rgb(255 211 110 / 0.25);
+
+  /* ── Fonts ── */
+  --font-display: 'Fraunces Variable', 'Fraunces', serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* ── Fluid type scale ── */
+  --text-hero: clamp(3.5rem, 10vw, 8rem);
+  --text-h1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  /* ── Shadows ── */
+  --shadow-cosmic: 0 20px 60px -15px rgb(15 10 34 / 0.67);
+  --shadow-gold-glow: 0 0 40px -5px rgb(255 211 110 / 0.4);
+  --shadow-card-hover: 0 30px 80px -15px rgb(15 10 34 / 0.8), 0 0 40px -5px rgb(255 211 110 / 0.2);
+
+  /* ── Easings ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-dramatic: cubic-bezier(0.7, 0, 0.3, 1);
+
+  /* ── Animations ── */
+  --animate-drift: drift 20s ease-in-out infinite;
+  --animate-shimmer: shimmer 4s linear infinite;
+  --animate-fade-up: fadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -40px) scale(1.15); }
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-primary);
+    color: var(--color-ink-primary);
+    line-height: 1.7;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-bg::before,
+    .aurora-bg::after,
+    .shimmer-text {
+      animation: none !important;
+    }
+    /* fade-up scroll reveal: KEPT — structural indicator, not decorative */
+  }
+}
+
+@layer utilities {
+  /* AURORA BACKGROUND — rendered by <AuroraBackground> component */
+  .aurora-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .aurora-bg::before,
+  .aurora-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    animation: drift 22s ease-in-out infinite;
+  }
+  .aurora-bg::before {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--color-accent-lavender), transparent 70%);
+    top: -250px; left: -150px;
+  }
+  .aurora-bg::after {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--color-accent-gold), transparent 70%);
+    bottom: -200px; right: -150px;
+    animation-delay: -11s;
+  }
+  .aurora-bg--subtle::before,
+  .aurora-bg--subtle::after { opacity: 0.2; filter: blur(140px); }
+  .aurora-bg--dramatic::before,
+  .aurora-bg--dramatic::after { opacity: 0.5; filter: blur(100px); }
+
+  /* GRAIN OVERLAY — rendered by <GrainOverlay> component */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 100;
+  }
+  .grain-overlay--light { opacity: 0.03; }
+  .grain-overlay--heavy { opacity: 0.1; }
+
+  /* SHIMMER TEXT — applied to <h1>, <span>, any text element */
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      var(--color-accent-gold) 0%,
+      var(--color-accent-gold-glow) 40%,
+      var(--color-ink-primary) 50%,
+      var(--color-accent-gold-glow) 60%,
+      var(--color-accent-gold) 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+}
