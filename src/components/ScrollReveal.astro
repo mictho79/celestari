@@ -1,0 +1,48 @@
+---
+interface Props {
+  delay?: number;
+  distance?: number;
+  as?: string;
+}
+const { delay = 0, distance = 40, as: Tag = 'div' } = Astro.props;
+---
+<Tag class="scroll-reveal" style={`--sr-delay: ${delay}ms; --sr-distance: ${distance}px;`}>
+  <slot />
+</Tag>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-reveal--visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.1 },
+  );
+  document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+</script>
+
+<style>
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(var(--sr-distance, 40px));
+    transition:
+      opacity 800ms var(--ease-expo),
+      transform 800ms var(--ease-expo);
+    transition-delay: var(--sr-delay, 0ms);
+  }
+  .scroll-reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
