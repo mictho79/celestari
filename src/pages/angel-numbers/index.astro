@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NumberPill from '@/components/NumberPill.astro';
+import { resolveRelatedLink } from '@/lib/content';
+
+const featured = [
+  { number: '1111', label: 'Gateway' },
+  { number: '222', label: 'Balance' },
+  { number: '111', label: 'Triple 1' },
+  { number: '333', label: 'Ascended' },
+  { number: '444', label: 'Protection' },
+  { number: '555', label: 'Change' },
+  { number: '777', label: 'Lucky' },
+  { number: '1212', label: 'Alignment' },
+];
+
+const withLinks = await Promise.all(
+  featured.map(async (f) => ({ ...f, href: await resolveRelatedLink(f.number) })),
+);
+---
+<BaseLayout
+  title="Angel Numbers — Meanings & Spiritual Guide"
+  description="Explore the meaning of angel numbers. Discover the spiritual significance of repeating number sequences in love, career, twin flames, and more."
+  noindex={true}
+  activePillar="angelNumbers"
+>
+  <section class="hub-stub">
+    <h1>Angel Numbers</h1>
+    <p>The spiritual meaning of repeating number sequences.</p>
+    <div class="numbers-grid">
+      {withLinks.map((f) => <NumberPill number={f.number} label={f.label} href={f.href} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-stub {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 160px 24px 120px;
+    text-align: center;
+  }
+  .hub-stub h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 0 0 32px;
+    background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .hub-stub p {
+    color: var(--color-ink-secondary);
+    font-size: 18px;
+    margin: 0 auto 64px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+</style>

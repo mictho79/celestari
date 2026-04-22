@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pillarPath } from '@/config/i18n';
+---
+<BaseLayout
+  title="Angel Number Calculator — Coming Soon"
+  description="Calculate your personal angel number based on your birth date. Coming soon."
+  noindex={true}
+  activePillar="angelNumbers"
+>
+  <section class="coming-soon">
+    <h1>Coming soon</h1>
+    <p>The angel number calculator is in development.</p>
+    <a href={pillarPath('angelNumbers')} class="coming-soon__back">← Back to Angel Numbers</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .coming-soon {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 200px 24px 120px;
+    text-align: center;
+  }
+  .coming-soon h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: var(--color-ink-primary);
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .coming-soon p {
+    color: var(--color-ink-secondary);
+    font-size: 18px;
+    margin: 0 0 40px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+  .coming-soon__back {
+    color: var(--color-accent-gold);
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 200ms;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  .coming-soon__back:hover { opacity: 0.8; }
+</style>
