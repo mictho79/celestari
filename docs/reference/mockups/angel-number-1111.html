@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angel Number 1111 — Meaning, Love, Twin Flame & Spiritual Significance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deepest: #0F0A22;
+    --bg-primary: #1A1432;
+    --bg-surface: #241A44;
+    --bg-elevated: #2F2356;
+    --accent-gold: #FFD36E;
+    --accent-gold-glow: #FFDF94;
+    --accent-lavender: #C4A5F5;
+    --text-primary: #F8F5FF;
+    --text-secondary: #C9C2E0;
+    --text-muted: #8B82AB;
+    --border-subtle: #2F2555;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* GRAIN OVERLAY — signature texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 100;
+  }
+
+  /* AURORA BACKGROUND */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    animation: drift 22s ease-in-out infinite;
+  }
+  .aurora::before {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--accent-lavender), transparent 70%);
+    top: -250px; left: -150px;
+  }
+  .aurora::after {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent-gold), transparent 70%);
+    bottom: -200px; right: -150px;
+    animation-delay: -11s;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, -40px) scale(1.15); }
+  }
+
+  /* FLOATING STARS */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  .star.large { width: 3px; height: 3px; box-shadow: 0 0 10px white; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgba(26, 20, 50, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(47, 37, 85, 0.5);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 300ms ease;
+  }
+  .nav-links a:hover { color: var(--accent-gold); }
+  .nav-links a.active { color: var(--accent-gold); }
+
+  /* CONTENT */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 32px 128px;
+  }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    font-weight: 500;
+  }
+  .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 200ms; }
+  .breadcrumb a:hover { color: var(--accent-gold); }
+  .breadcrumb span { color: var(--accent-lavender); }
+
+  /* HERO SECTION */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    margin-bottom: 128px;
+    position: relative;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 32px;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--accent-gold);
+  }
+
+  .hero-number {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(6rem, 20vw, 16rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    background: linear-gradient(
+      110deg,
+      #FFD36E 0%,
+      #FFDF94 40%,
+      #F8F5FF 50%,
+      #FFDF94 60%,
+      #FFD36E 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite, fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    text-align: center;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 60px rgba(255, 211, 110, 0.2));
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50;
+    color: var(--text-primary);
+    max-width: 800px;
+    margin: 0 auto 32px;
+    text-align: center;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-gold);
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .hero-meta .dot { width: 3px; height: 3px; background: var(--text-muted); border-radius: 50%; }
+
+  /* LEAD PARAGRAPH */
+  .lead {
+    max-width: 720px;
+    margin: 0 auto 128px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    text-align: center;
+    font-weight: 400;
+  }
+  .lead .drop-cap {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 4.5em;
+    float: left;
+    line-height: 0.85;
+    padding: 8px 14px 0 0;
+    color: var(--accent-gold);
+    font-variation-settings: "SOFT" 100;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-lavender);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 30;
+    color: var(--text-primary);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+
+  /* THEME CARDS */
+  .themes {
+    margin-bottom: 160px;
+  }
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .theme-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 40px 32px;
+    transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .theme-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255, 211, 110, 0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .theme-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 211, 110, 0.4);
+    box-shadow: 0 30px 80px -15px rgba(15, 10, 34, 0.8), 0 0 40px -5px rgba(255, 211, 110, 0.2);
+  }
+  .theme-card:hover::before { opacity: 1; }
+
+  .theme-icon {
+    width: 48px; height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 211, 110, 0.15), rgba(196, 165, 245, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 24px;
+    transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .theme-card:hover .theme-icon { transform: scale(1.1) rotate(-5deg); }
+
+  .theme-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .theme-card p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .theme-card .arrow {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 300ms ease;
+  }
+  .theme-card:hover .arrow { gap: 16px; }
+
+  /* CONTENT SECTION */
+  .content-section {
+    max-width: 720px;
+    margin: 0 auto 128px;
+  }
+  .content-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+    margin-top: 64px;
+  }
+  .content-section h2:first-child { margin-top: 0; }
+  .content-section p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .content-section em {
+    color: var(--accent-lavender);
+    font-style: italic;
+  }
+  .content-section strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* QUOTE / FEATURED */
+  .featured-quote {
+    position: relative;
+    margin: 64px 0;
+    padding: 48px 48px 48px 80px;
+    background: var(--bg-surface);
+    border-radius: 24px;
+    border-left: 3px solid var(--accent-gold);
+  }
+  .featured-quote::before {
+    content: '"';
+    position: absolute;
+    top: 0;
+    left: 30px;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--accent-gold);
+    opacity: 0.4;
+  }
+  .featured-quote p {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  /* RELATED NUMBERS */
+  .related {
+    margin-top: 128px;
+  }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .number-pill {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: block;
+  }
+  .number-pill:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px -5px rgba(255, 211, 110, 0.3);
+  }
+  .number-pill .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--accent-gold);
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .number-pill .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta-section {
+    margin-top: 160px;
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+    border: 1px solid var(--border-subtle);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 211, 110, 0.1), transparent 60%);
+  }
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cta-section h2 em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+  .cta-section p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-glow));
+    color: var(--bg-primary);
+    padding: 18px 36px;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 20px 50px -10px rgba(255, 211, 110, 0.5);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    main { padding: 120px 20px 80px; }
+    .featured-quote { padding: 36px 28px 36px 28px; }
+    .featured-quote::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AURORA BACKGROUND -->
+<div class="aurora"></div>
+
+<!-- FLOATING STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">Celestari</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Angel Numbers</a></li>
+    <li><a href="#">Dreams</a></li>
+    <li><a href="#">Spirit Animals</a></li>
+    <li><a href="#">Crystals</a></li>
+    <li><a href="#">Signs</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">Angel Numbers</a>
+    <span>/</span>
+    <span>1111</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Angel Number · Triple Digit Sequence</div>
+    </div>
+    <div class="hero-number">1111</div>
+    <h1 class="hero-title">The meaning of <em>1111</em> — a gateway of awakening, alignment, and <em>new beginnings</em></h1>
+    <div class="hero-meta">
+      <span>🌿 Spiritual Significance</span>
+      <span class="dot"></span>
+      <span>🔥 Twin Flame Sign</span>
+      <span class="dot"></span>
+      <span>📅 Updated April 2026</span>
+    </div>
+  </section>
+
+  <!-- LEAD -->
+  <p class="lead reveal">
+    <span class="drop-cap">W</span>hen you keep seeing the number 1111 appear — on clocks, receipts, license plates, or random timestamps — the universe is whispering something profound. This sequence, often called the <em>"gateway number,"</em> marks a moment of heightened spiritual awareness. It signals that your thoughts are manifesting rapidly, your path is aligned, and transformation is imminent.
+  </p>
+
+  <!-- THEME CARDS -->
+  <section class="themes reveal">
+    <div class="section-header">
+      <span class="section-eyebrow">Explore by Theme</span>
+      <h2 class="section-title">What <em>1111</em> means for your life</h2>
+    </div>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-icon">💝</div>
+        <h3>Love & Relationships</h3>
+        <p>Discover what seeing 1111 means when you're in love, single, or facing relationship shifts.</p>
+        <span class="arrow">Read more →</span>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon">🔥</div>
+        <h3>Twin Flame</h3>
+        <p>1111 is the most powerful twin flame number. Learn what it signals about your journey.</p>
+        <span class="arrow">Read more →</span>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon">💼</div>
+        <h3>Career & Manifestation</h3>
+        <p>How to interpret 1111 when it appears during career transitions or goal-setting.</p>
+        <span class="arrow">Read more →</span>
+      </div>
+      <div class="theme-card">
+        <div class="theme-icon">📖</div>
+        <h3>Biblical Meaning</h3>
+        <p>The scriptural roots of 1111 and its deep spiritual symbolism in Christianity.</p>
+        <span class="arrow">Read more →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <article class="content-section reveal">
+    <h2>Why you keep seeing 1111 everywhere</h2>
+    <p>
+      Seeing 1111 is rarely coincidence. In numerology, this sequence represents <strong>a direct channel between you and your spiritual guides</strong>. The number 1 resonates with leadership, fresh starts, and the power of intention — and when it appears four times in a row, its energy amplifies exponentially.
+    </p>
+    <p>
+      Many people report seeing 1111 during pivotal life moments: before making important decisions, during spiritual awakenings, or at the start of <em>significant relationships</em>. It's the universe's way of saying: <strong>pay attention, you're exactly where you need to be.</strong>
+    </p>
+
+    <div class="featured-quote">
+      <p>When 1111 appears, pause. The thoughts you're holding in that moment are seeds the universe is preparing to plant in your reality.</p>
+    </div>
+
+    <h2>The spiritual meaning of 1111</h2>
+    <p>
+      Spiritually, 1111 is considered an <em>angel number</em> — a message from divine beings or your higher self. It often indicates that you are spiritually awakening to your soul's true purpose. This can feel overwhelming, magical, or deeply validating, depending on where you are in your journey.
+    </p>
+    <p>
+      Ancient traditions across cultures — from Christian mysticism to Tibetan Buddhism to indigenous shamanism — have recognized repeating number sequences as markers of transformation. 1111 specifically is often linked to the concept of a <strong>"spiritual portal"</strong> opening in your life.
+    </p>
+  </article>
+
+  <!-- RELATED NUMBERS -->
+  <section class="related reveal">
+    <div class="section-header">
+      <span class="section-eyebrow">Continue your journey</span>
+      <h2 class="section-title">Related <em>angel numbers</em></h2>
+    </div>
+    <div class="numbers-grid">
+      <a href="#" class="number-pill">
+        <span class="num">111</span>
+        <span class="label">Triple 1</span>
+      </a>
+      <a href="#" class="number-pill">
+        <span class="num">222</span>
+        <span class="label">Balance</span>
+      </a>
+      <a href="#" class="number-pill">
+        <span class="num">333</span>
+        <span class="label">Ascended</span>
+      </a>
+      <a href="#" class="number-pill">
+        <span class="num">444</span>
+        <span class="label">Protection</span>
+      </a>
+      <a href="#" class="number-pill">
+        <span class="num">555</span>
+        <span class="label">Change</span>
+      </a>
+      <a href="#" class="number-pill">
+        <span class="num">1212</span>
+        <span class="label">Alignment</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section reveal">
+    <h2>Calculate your <em>personal</em> angel number</h2>
+    <p>Enter your birth date and discover the unique number guiding your spiritual path.</p>
+    <a href="#" class="btn">Open the Calculator →</a>
+  </section>
+
+</main>
+
+<script>
+  // Generate floating stars
+  const starsContainer = document.getElementById('stars');
+  const starCount = 60;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.className = 'star' + (Math.random() > 0.7 ? ' large' : '');
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
