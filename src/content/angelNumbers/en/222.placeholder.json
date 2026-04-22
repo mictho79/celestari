@@ -1,0 +1,57 @@
+{
+  "_warning": "⚠️ DUPLICATED PLACEHOLDER — copy of 1111.json with \"1111\" → \"222\" find & replace only. Used to validate the [number]/index.astro template scales. Semantically inaccurate (real 222 meaning ≠ real 1111 meaning). Replace with real 222 content before deploy.",
+  "status": "draft",
+  "isPlaceholder": true,
+  "lastUpdated": "2026-04-22",
+  "publishedDate": "2026-04-22",
+
+  "number": "222",
+  "title": "Angel Number 222 — Meaning, Love, Twin Flame & Spiritual Significance",
+  "description": "Discover the meaning of angel number 222 — a gateway of awakening, alignment, and new beginnings. Love, twin flame, career, and biblical significance.",
+
+  "eyebrow": "Angel Number · Triple Digit Sequence",
+  "tagline": "The meaning of *222* — a gateway of awakening, alignment, and *new beginnings*",
+
+  "lead": "When you keep seeing the number 222 appear — on clocks, receipts, license plates, or random timestamps — the universe is whispering something profound. This sequence, often called the **gateway number**, marks a moment of heightened spiritual awareness. It signals that your thoughts are manifesting rapidly, your path is aligned, and transformation is imminent.",
+
+  "themes": [
+    { "slug": "love", "icon": "💝", "title": "Love & Relationships", "excerpt": "Discover what seeing 222 means when you're in love, single, or facing relationship shifts." },
+    { "slug": "twin-flame", "icon": "🔥", "title": "Twin Flame", "excerpt": "222 is the most powerful twin flame number. Learn what it signals about your journey." },
+    { "slug": "career", "icon": "💼", "title": "Career & Manifestation", "excerpt": "How to interpret 222 when it appears during career transitions or goal-setting." },
+    { "slug": "biblical-meaning", "icon": "📖", "title": "Biblical Meaning", "excerpt": "The scriptural roots of 222 and its deep spiritual symbolism in Christianity." }
+  ],
+
+  "sections": [
+    {
+      "heading": "Why you keep seeing 222 everywhere",
+      "paragraphs": [
+        "Seeing 222 is rarely coincidence. In numerology, this sequence represents **a direct channel between you and your spiritual guides**. The number 1 resonates with leadership, fresh starts, and the power of intention — and when it appears four times in a row, its energy amplifies exponentially.",
+        "Many people report seeing 222 during pivotal life moments: before making important decisions, during spiritual awakenings, or at the start of *significant relationships*. It's the universe's way of saying: **pay attention, you're exactly where you need to be.**"
+      ],
+      "featuredQuote": "When 222 appears, pause. The thoughts you're holding in that moment are seeds the universe is preparing to plant in your reality."
+    },
+    {
+      "heading": "The spiritual meaning of 222",
+      "paragraphs": [
+        "Spiritually, 222 is considered an *angel number* — a message from divine beings or your higher self. It often indicates that you are spiritually awakening to your soul's true purpose.",
+        "Ancient traditions across cultures — from Christian mysticism to Tibetan Buddhism to indigenous shamanism — have recognized repeating number sequences as markers of transformation. 222 specifically is often linked to the concept of a **spiritual portal** opening in your life."
+      ]
+    }
+  ],
+
+  "faq": [
+    { "question": "What does 222 mean spiritually?", "answer": "222 is a powerful *angel number* signaling spiritual awakening, manifestation acceleration, and alignment with your higher purpose." },
+    { "question": "Is 222 a twin flame number?", "answer": "Yes — 222 is widely considered **the most powerful twin flame number**, often indicating a reunion, reconnection, or awakening to a twin flame journey." },
+    { "question": "What should I do when I see 222?", "answer": "Pause, note what you're thinking or feeling, and set a clear intention. 222 amplifies the energy of your current thoughts." },
+    { "question": "Is 222 a warning or a positive sign?", "answer": "222 is almost always positive — it marks alignment, new beginnings, and spiritual support. It is rarely interpreted as a warning." }
+  ],
+
+  "relatedNumbers": [
+    { "number": "111", "label": "Triple 1" },
+    { "number": "222", "label": "Balance" },
+    { "number": "333", "label": "Ascended" },
+    { "number": "444", "label": "Protection" },
+    { "number": "555", "label": "Change" },
+    { "number": "1212", "label": "Alignment" }
+  ]
+}
