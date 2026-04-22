@@ -285,13 +285,16 @@ If the proposed paths differ in the installed package version, the installer log
 
 ## §3 — Content Collections + Guardrails
 
-### Zod schema — `src/content/config.ts`
+### Zod schema — `src/content.config.ts`
+
+> **Astro v6 Content Layer API** — loader-based pattern replaces the legacy `type: 'data'` approach. Migration completed Step 6 on 2026-04-22 (see Appendix D). Entry ids are derived from the filename relative to `base` (without extension): `en/1111.json` → id `en/1111`, `en/222.placeholder.json` → id `en/222.placeholder`. Helpers in `src/lib/content.ts` work unchanged.
 
 ```ts
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const angelNumbers = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '**/*.json', base: './src/content/angelNumbers' }),
   schema: z.object({
     // ── META / GUARDRAILS ────────────────────────────────────
     _warning: z.string().optional(),                            // human-readable warning, visible in JSON
@@ -737,7 +740,7 @@ export function pillarPath(pillar: Pillar, locale: Locale = DEFAULT_LOCALE, segm
 ### `astro.config.mjs`
 
 ```ts
-import { defineConfig } from 'astro';
+import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -827,6 +830,7 @@ All intra-source imports use `@/` — e.g. `import Nav from '@/components/Nav.as
 |---|---|---|---|
 | 1 | Session scope | Option C | Fastest validation of template scaling without legal-page boilerplate |
 | 2 | Tailwind version | 4 (CSS-first `@theme`) | Modern 2026 default; no legacy config file; Vite plugin |
+| 2b | Astro version | **6.x** (installed 2026-04-22, latest stable) — not 5.x as originally spec'd | v6 is current stable; legacy `type: 'data'` pattern removed in v6 → migrated to Content Layer API (loader-based) during Step 6. See Appendix D. |
 | 3 | Output mode | Pure static (no adapter) | Calculator/DailySign are client-side; forms via Formspree later; no SSR need |
 | 4 | i18n scaffolding | Scaffold now, EN only | Content structure and URL pattern retrofit cost is catastrophic at 500 pages |
 | 5 | Translated slugs | Central `PILLAR_SLUGS` map + `pillarPath()` helper | Capability from day 1, zero refactor when FR/ES/PT arrive |
@@ -932,6 +936,8 @@ Items flagged during design that may need resolution at implementation time or l
 - **Favicon.svg** — placeholder gold star; real logo / favicon designed when brand identity is finalized.
 - **Open Graph default image** — no default OG image in scope C; `BaseLayout` accepts `ogImage` prop. User to provide or I'll generate a placeholder gradient image at implementation.
 - **Persona photos / reviewedBy records** — populated at scope F, not earlier.
+- **Astro v6 / Content Layer migration** — Astro installed resolved to v6.1.8 (not 5.x as originally spec'd). Astro v6 removed the legacy `type: 'data'` Content Collections pattern. **Migration completed at Step 6 on 2026-04-22**: moved `src/content/config.ts` → `src/content.config.ts`, replaced `type: 'data'` with `loader: glob({ pattern: '**/*.json', base: './src/content/angelNumbers' })` from `astro/loaders`. Zod schema + `.refine()` contradiction guardrail unchanged. Entry ids preserved (`en/1111`, `en/222.placeholder`) → lib helpers in Step 8 require no changes. The Content Layer API also enables incremental builds — critical for the 500+ page target.
+- **Pre-existing plan/spec typo: `defineConfig` import** — original draft imported `from 'astro'`, corrected to `from 'astro/config'` (canonical path since Astro 2.x). Fixed in a dedicated tiny commit during Step 6 execution.
 - **Domain name decision** — `Celestari` is used as a placeholder brand name throughout the codebase and documentation (`.env.example` comment, `site:` fallback note, `robots.txt` sitemap example, `<Nav>` logo, page titles). The final brand name will be chosen before first real publication. Zero code changes required at that point — the `SITE_URL` env var handles the domain, and the brand string is localized to ~5 places that can be swapped via search & replace.
 
 ---

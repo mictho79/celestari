@@ -207,7 +207,7 @@ git commit -m "chore: install astro 5, tailwind 4, react, motion, marked, fontso
 - [ ] **3.1** Write `astro.config.mjs`:
 
 ```js
-import { defineConfig } from 'astro';
+import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -512,22 +512,24 @@ git commit -m "chore(public): blanket disallow robots.txt + placeholder favicon"
 
 ### Step 6: Define Content Collections schema `[CHAIN]`
 
+> **Updated 2026-04-22 during execution**: migrated to Astro v6 Content Layer API (loader-based pattern). Original plan used legacy `type: 'data'` which was removed in v6. See Appendix D of the spec for full migration notes. Entry ids are preserved (`en/1111`, `en/222.placeholder`), so Step 8 helpers work unchanged.
+
 **Files:**
-- Create: `src/content/config.ts`
+- Create: `src/content.config.ts` (note: NOT inside `src/content/` subfolder in v6)
 
-- [ ] **6.1** Create directory:
+- [ ] **6.1** No directory creation needed (file goes directly at `src/content.config.ts`). The `src/content/` directory will be created implicitly at Step 7 when adding angelNumbers/ subfolder.
 
-```bash
-mkdir -p src/content
-```
-
-- [ ] **6.2** Write `src/content/config.ts`:
+- [ ] **6.2** Write `src/content.config.ts`:
 
 ```ts
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const angelNumbers = defineCollection({
-  type: 'data',
+  // Astro v6 Content Layer API: loader-based pattern replaces legacy type: 'data'.
+  // Entry ids are derived from filename relative to `base` (without extension),
+  // e.g. `en/1111.json` → id `en/1111`, `en/222.placeholder.json` → id `en/222.placeholder`.
+  loader: glob({ pattern: '**/*.json', base: './src/content/angelNumbers' }),
   schema: z.object({
     // ── META / GUARDRAILS ────────────────────────────────────
     _warning: z.string().optional(),
