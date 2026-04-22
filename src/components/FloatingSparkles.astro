@@ -45,7 +45,8 @@
       var y = Math.random() * window.innerHeight;
 
       // Speed: smaller = slower (far layer), larger = faster (near layer) — depth of field
-      var speed = 0.2 + Math.random() * 0.6 + size / 10;
+      // Halved from initial calibration to feel more contemplative / less frantic.
+      var speed = 0.1 + Math.random() * 0.3 + size / 20;
 
       particles.push({
         el: el,
